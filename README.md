@@ -34,8 +34,8 @@ Two Phoenix endpoints, each intended for a dedicated Tor hidden service:
 
 ## Prerequisites
 
-- Elixir 1.19 / OTP 27 (see `.tool-versions`)
-- Rust (stable) for the Cashew NIF (BIP-340 Schnorr for Nostr publication)
+- Elixir 1.20.4 / OTP 28.5 (see `.tool-versions`)
+- Rust 1.94.1 for the Cashew NIF (BIP-340 Schnorr for Nostr publication)
 - [monerod](https://www.getmonero.org/) — pruned full node
 - [monero-wallet-rpc](https://www.getmonero.org/) — wallet daemon, one per federation node
 - Tor — required for production (HTTP CONNECT tunnel outbound; hidden services inbound)
