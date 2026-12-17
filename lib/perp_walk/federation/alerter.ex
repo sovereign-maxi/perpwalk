@@ -210,12 +210,8 @@ defmodule PerpWalk.Federation.Alerter do
 
   defp publish_to_all(event) do
     Enum.each(relays(), fn relay ->
-      case NostrFacade.publish_event(relay, event) do
-        {:error, reason} ->
-          Logger.warning("Alerter: nostr publish failed, relay=#{relay}, reason=#{inspect(reason)}")
-
-        _ok ->
-          :ok
+      with {:error, reason} <- NostrFacade.publish_event(relay, event) do
+        Logger.warning("Alerter: nostr publish failed, relay=#{relay}, reason=#{inspect(reason)}")
       end
     end)
   end

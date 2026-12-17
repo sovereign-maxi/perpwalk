@@ -279,12 +279,8 @@ defmodule PerpWalk.Federation.Checkpointer do
 
   defp publish_to_all(event) do
     Enum.each(relays(), fn relay ->
-      case NostrFacade.publish_event(relay, event) do
-        {:error, reason} ->
-          Logger.warning("Checkpointer: nostr publish failed, relay=#{relay}, reason=#{inspect(reason)}")
-
-        _ok ->
-          :ok
+      with {:error, reason} <- NostrFacade.publish_event(relay, event) do
+        Logger.warning("Checkpointer: nostr publish failed, relay=#{relay}, reason=#{inspect(reason)}")
       end
     end)
   end
